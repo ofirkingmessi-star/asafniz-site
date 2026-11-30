@@ -29,10 +29,10 @@ body{font:400 18px/1.65 Heebo,sans-serif;-webkit-font-smoothing:antialiased}
 .btn:active{transform:translateY(1px)}
 .pl{color:var(--plus)}
 
-/* ===== פתיחה מוקדמת: העין מהסרטון הקולנועי שלו, 1.5 שניות, צוללים לתוך האישון. פעם אחת בביקור, נגיעה מדלגת ===== */
+/* ===== פתיחה מוקדמת: לחיצה על המקלדת והעין מהסרטון הקולנועי שלו, 2 שניות, צוללים לתוך האישון. פעם אחת בביקור, נגיעה מדלגת ===== */
 .intro{display:none}
 html.eye .intro{display:block;position:fixed;inset:0;z-index:50;background:#000;overflow:hidden;transition:opacity .3s}
-.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 47%;transform-origin:35% 47%;transform:scale(1.04);transition:transform .75s linear}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 47%;transform-origin:35% 47%;transform:scale(1.04);transition:transform 1.25s linear}
 .intro i{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .35s ease-in .15s}
 html.eye .intro.go video{transform:scale(1.25)}
 html.eye .intro.dive video{transform:scale(9);transition:transform .5s cubic-bezier(.6,0,.9,.4)}
@@ -42,7 +42,7 @@ html.eye .intro.out{opacity:0;pointer-events:none}
 /* ===== הפתיחה החזקה: השם, הכותרת, הלפני/אחרי של הגלגל (קו שזז), הכפתור ===== */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:var(--s3) var(--s3) var(--s4);background:radial-gradient(120% 60% at 50% 0%,#1d1f3d 0%,var(--bg) 60%)}
 .brand{display:flex;align-items:center;gap:8px;font:800 24px/1 NSH,sans-serif;font-stretch:75%;letter-spacing:.02em;color:#fff}
-.brand img{width:30px;height:34px;object-fit:contain}
+.brand img{width:32px;height:40px;object-fit:contain}
 h1{font-family:NSH,sans-serif;font-weight:900;font-stretch:72%;font-size:var(--h1);line-height:1.02;letter-spacing:-.015em;margin-top:var(--s4)}
 h1 .m,.sub b{color:var(--plus)}
 .sub{text-wrap:balance;font:400 19px/1.5 Heebo,sans-serif;color:var(--mute);margin-top:var(--s2)}
@@ -148,14 +148,14 @@ footer a{color:inherit}
 (function(){
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
- /* ===== העין: 0.75 שניות סרטון ← צלילה לאישון ← הפתיחה נכנסת. אם הסרטון לא מתחיל תוך 1.2 שניות, מדלגים ===== */
+ /* ===== המקלדת והעין: 1.25 שניות סרטון (חצי שנייה מקלדת, ואז העין) ← צלילה לאישון ← הפתיחה נכנסת. אם הסרטון לא מתחיל תוך 1.2 שניות, מדלגים ===== */
  var D=document.documentElement,hero=document.getElementById('hero'),intro=document.getElementById('intro'),eye=document.getElementById('eye'),ts=[];
  function fin(){if(!D.classList.contains('eye'))return;ts.forEach(clearTimeout);ts=[];hero.classList.add('in');intro.classList.add('out');
   try{sessionStorage.setItem('am_eye','1')}catch(e){}
   setTimeout(function(){D.classList.remove('eye');intro.remove()},350)}
  if(D.classList.contains('eye')){
   var go=false;function run(){if(go)return;go=true;intro.classList.add('go');
-   ts.push(setTimeout(function(){intro.classList.add('dive')},750));ts.push(setTimeout(fin,1200))}
+   ts.push(setTimeout(function(){intro.classList.add('dive')},1250));ts.push(setTimeout(fin,1700))}
   eye.addEventListener('playing',run);eye.play().catch(fin);
   ts.push(setTimeout(function(){if(!go)fin()},1200));
   ['pointerdown','wheel','keydown','touchstart'].forEach(function(e){addEventListener(e,fin,{once:true,passive:true})});
