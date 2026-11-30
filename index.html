@@ -47,14 +47,10 @@ h1{font-family:NSH,sans-serif;font-weight:900;font-stretch:72%;font-size:var(--h
 h1 .m,.sub b{color:var(--plus)}
 .sub{text-wrap:balance;font:400 19px/1.5 Heebo,sans-serif;color:var(--mute);margin-top:var(--s2)}
 .sub b{font-weight:700}
-.ba{position:relative;flex:1;min-height:300px;max-height:60vh;max-height:60svh;margin-top:var(--s3);border-radius:14px;overflow:hidden;background:#000 url(img/wa.webp) center/cover;border:2px solid #3a3c5c;touch-action:pan-y;cursor:ew-resize;--x:50%;box-shadow:0 22px 50px rgba(0,0,0,.45)}
-.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-#bb{clip-path:inset(0 0 0 var(--x))}
-.ba .ln{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}
-.ba .ln:after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-.ba .tg{position:absolute;bottom:var(--s2);padding:4px 12px 6px;border-radius:8px;font:900 22px/1 NSH,sans-serif;font-stretch:75%;color:#fff;background:rgba(13,14,29,.82)}
-.ba .t1{right:var(--s2)}
-.ba .t2{left:var(--s2);background:var(--mag)}
+.ba{position:relative;display:block;width:100%;max-width:440px;aspect-ratio:720/740;margin:var(--s3) auto 0;padding:0;border:2px solid #3a3c5c;border-radius:14px;overflow:hidden;background:#000 url(img/hero.webp) center/cover;cursor:pointer;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.ba video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba .snd{position:absolute;left:var(--s1);bottom:var(--s1);padding:4px 10px 6px;border-radius:8px;background:rgba(13,14,29,.82);color:#fff;font:700 14px/1.2 Heebo,sans-serif}
+.ba:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .hero .btn{margin-top:var(--s3)}
 /* כניסה אחרי העין */
 html.eye .hero>*{opacity:0}
@@ -62,7 +58,7 @@ html.eye .hero.in>*{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
 html.eye .hero.in>h1{animation-delay:.08s}html.eye .hero.in>.sub{animation-delay:.16s}html.eye .hero.in>.ba{animation-delay:.22s}html.eye .hero.in>.btn{animation-delay:.3s}
 @keyframes up{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
 
-/* ===== עבודות לעסקים: אחת באמצע, מתחלפת כל 5 שניות. נגיעה פותחת מסך מלא עם קול ===== */
+/* ===== עבודות לעסקים: אחת באמצע, מתחלפת כל 3 שניות. נגיעה פותחת מסך מלא עם קול ===== */
 .lib{background:var(--bg2);padding:var(--s6) 0;overflow:hidden}
 .lib .in{max-width:1120px;margin:0 auto;padding:0 24px}
 .lib .tx{max-width:520px;margin:0 auto;text-align:center}
@@ -92,12 +88,12 @@ footer{background:var(--bg2);color:var(--mute);font-size:14px;text-align:center;
 footer a{color:inherit}
 
 @media(min-width:900px){
- .hero{display:grid;grid-template-columns:1fr 380px;grid-template-rows:auto 1fr auto auto 1fr;column-gap:var(--s5);padding:var(--s4) max(64px,calc((100vw - 1120px)/2))}
+ .hero{display:grid;grid-template-columns:1fr 460px;grid-template-rows:auto 1fr auto auto 1fr;column-gap:var(--s5);padding:var(--s4) max(64px,calc((100vw - 1120px)/2))}
  .brand{grid-column:1/3}
  .hero h1{grid-row:3;margin-top:0;font-size:76px}
  .sub{grid-row:4;max-width:520px}
  .hero .btn{grid-row:5;align-self:start;width:340px;margin-top:var(--s4)}
- .ba{grid-column:2;grid-row:2/6;align-self:center;height:min(676px,78vh);max-height:none;margin-top:var(--s3)}
+ .ba{grid-column:2;grid-row:2/6;align-self:center;max-width:none;margin-top:var(--s3)}
  .car{height:460px;max-width:760px}
  .w[data-p="1"]{transform:translate(-200px,40px) rotate(-8deg) scale(.8)}
  .w[data-p="-1"]{transform:translate(200px,40px) rotate(8deg) scale(.8)}
@@ -112,11 +108,10 @@ footer a{color:inherit}
  <div class="brand"><img src="img/ant.png" alt="">antmotion</div>
  <h1 id="t">תוכן <span class="m">שעוצר</span><br>את הגלילה</h1>
  <p class="sub">עריכה לעסקים, שהופכת סרטון מחובבני <b>למקצועי</b>.</p>
- <div class="ba" id="ba" role="img" aria-label="אותו צילום של גלגל: מימין לפני העריכה, משמאל אחרי">
-  <video id="bw" muted playsinline preload="auto" poster="img/wa.webp" src="v/wa.mp4"></video>
-  <video id="bb" muted playsinline preload="auto" poster="img/wb.webp" src="v/wb.mp4"></video>
-  <span class="ln"></span><span class="tg t1">חובבני</span><span class="tg t2">מקצועי</span>
- </div>
+ <button class="ba" id="ba" type="button" data-full="v/full-car.mp4" data-name="שטיפת רכב" aria-label="לפני ואחרי מהסרטון לשטיפת רכב. נגיעה פותחת את כל הסרטון עם קול">
+  <video id="bw" muted loop playsinline autoplay preload="auto" poster="img/hero.webp" src="v/hero.mp4" aria-hidden="true"></video>
+  <span class="snd" aria-hidden="true">נגיעה לסרטון המלא עם קול</span>
+ </button>
  <a class="btn ig" href="https://ig.me/m/antmotion.il" data-msg="היי אסף, הגעתי מהאתר ואשמח לשמוע על עריכה לעסק שלי">לשלוח הודעה באינסטגרם</a>
 </section>
 
@@ -154,24 +149,16 @@ footer a{color:inherit}
   try{sessionStorage.setItem('am_eye','1')}catch(e){}
   setTimeout(function(){D.classList.remove('eye');intro.remove()},350)}
  if(D.classList.contains('eye')){
-  var go=false;function run(){if(go)return;go=true;intro.classList.add('go');
+  var played=false;function run(){if(played)return;played=true;intro.classList.add('go');
    ts.push(setTimeout(function(){intro.classList.add('dive')},1250));ts.push(setTimeout(fin,1700))}
   eye.addEventListener('playing',run);eye.play().catch(fin);
-  ts.push(setTimeout(function(){if(!go)fin()},1200));
+  ts.push(setTimeout(function(){if(!played)fin()},1200));
   ['pointerdown','wheel','keydown','touchstart'].forEach(function(e){addEventListener(e,fin,{once:true,passive:true})});
  }else intro.remove();
 
- /* ===== לפני/אחרי: שני הסרטונים מסונכרנים, הקו זז לבד עד שנוגעים בו ===== */
- var ba=document.getElementById('ba'),bw=document.getElementById('bw'),bb=document.getElementById('bb'),auto=!RM,t0=performance.now();
- function setx(p){ba.style.setProperty('--x',Math.max(4,Math.min(96,p))+'%')}
- function sync(){if(Math.abs(bb.currentTime-bw.currentTime)>.08)bb.currentTime=bw.currentTime}
- bw.addEventListener('timeupdate',sync);
- bw.addEventListener('ended',function(){bw.currentTime=0;bb.currentTime=0;bw.play().catch(function(){});bb.play().catch(function(){})});
- if(!RM){bw.play().catch(function(){});bb.play().catch(function(){})}
- (function sw(t){if(!auto)return;setx(50+24*Math.sin((t-t0)/900));requestAnimationFrame(sw)})(t0);
- function drag(e){var r=ba.getBoundingClientRect();setx((e.clientX-r.left)/r.width*100)}
- ba.addEventListener('pointerdown',function(e){auto=false;drag(e);ba.setPointerCapture(e.pointerId)});
- ba.addEventListener('pointermove',function(e){if(ba.hasPointerCapture(e.pointerId))drag(e)});
+ /* ===== לפני/אחרי מהסרטון לשטיפת רכב. נגיעה פותחת את כל הסרטון עם קול (אותו מסך מלא של הקרוסלה) ===== */
+ var ba=document.getElementById('ba'),bw=document.getElementById('bw');
+ if(RM)bw.pause();else bw.play().catch(function(){});
 
  /* ===== כל כפתור: מעתיק הודעה עם "הגעתי מהאתר" ופותח הודעה ל-antmotion.il באינסטגרם ===== */
  var toast=document.getElementById('toast');
@@ -187,7 +174,7 @@ footer a{color:inherit}
  function place(){ws.forEach(function(w,i){var d=(i-cur+n)%n;w.dataset.p=d===n-1?-1:d;w.tabIndex=d===0?0:-1});
   var c=ws[cur];who.innerHTML=c.dataset.name+(c.dataset.sub?'<small>'+c.dataset.sub+'</small>':'');lc.dataset.msg=msg(c)}
  function go(k){cur=(cur+k+n)%n;place()}
- function start(){stop();if(!RM)timer=setInterval(function(){go(1)},5000)}
+ function start(){stop();if(!RM)timer=setInterval(function(){go(1)},3000)}
  function stop(){clearInterval(timer);timer=null}
  place();
  ws.forEach(function(w){var x=w.querySelector('video');if(!RM)x.play().catch(function(){})});
@@ -199,8 +186,9 @@ footer a{color:inherit}
  var ov=document.getElementById('ov'),ovv=document.getElementById('ovv'),ovt=document.getElementById('ovt'),last=null;
  function open(w){last=w;stop();ovt.textContent=w.dataset.name;oc.dataset.msg=msg(w);ovv.src=w.dataset.full;ovv.muted=false;ov.hidden=false;document.body.style.overflow='hidden';
   history.pushState({ov:1},'');ovv.play().catch(function(){});document.getElementById('ovx').focus()}
- function close(){if(ov.hidden)return;ovv.pause();ovv.removeAttribute('src');ovv.load();ov.hidden=true;document.body.style.overflow='';if(last)last.focus();start()}
+ function close(){if(ov.hidden)return;if(last===ba&&!RM)bw.play().catch(function(){});ovv.pause();ovv.removeAttribute('src');ovv.load();ov.hidden=true;document.body.style.overflow='';if(last)last.focus();start()}
  ws.forEach(function(w){w.addEventListener('click',function(){if(moved)return;open(w)})});
+ ba.addEventListener('click',function(){open(ba);bw.pause()});
  document.getElementById('ovx').addEventListener('click',function(){history.state&&history.state.ov?history.back():close()});
  addEventListener('popstate',close);
  addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)history.state&&history.state.ov?history.back():close()});
