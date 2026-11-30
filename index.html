@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>antmotion · עריכה וצילום לעסקים</title>
+<meta name="description" content="עריכה וצילום לעסקים. מחובבני למקצועי.">
+<meta property="og:title" content="antmotion · מחובבני למקצועי">
+<meta property="og:description" content="עריכה וצילום לעסקים">
+<meta property="og:image" content="https://ofirkingmessi-star.github.io/asafniz-site/og.jpg">
+<meta property="og:url" content="https://ofirkingmessi-star.github.io/asafniz-site/">
+<meta name="theme-color" content="#131427">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ===== גופנים: Noto Sans Hebrew צר (כותרות), Heebo (טקסט) ===== */
+@font-face{font-family:NSH;font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(fonts/nsh.woff2) format('woff2')}
+@font-face{font-family:NSH;font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(fonts/nsh-lat.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-hebrew-400-normal.woff2) format('woff2')}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-hebrew-700-normal.woff2) format('woff2')}
+
+/* ===== צבעים: כחול-לילה מהרקע של הרילס שלו (60), אפור-כחלחל (30), סגול מהנמלה (10: כפתורים וה-+) ===== */
+:root{--bg:#131427;--bg2:#0d0e1d;--ink:#f4f3f8;--mute:#a7a9c2;--mag:#a8329a;--plus:#d65fc6;
+ --h1:clamp(42px,11.6vw,76px);--h2:clamp(30px,8vw,52px);--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:400 18px/1.65 Heebo,sans-serif;-webkit-font-smoothing:antialiased}
+.btn{display:flex;align-items:center;justify-content:center;height:60px;border-radius:10px;background:var(--mag);color:#fff;font:700 18px Heebo,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.pl{color:var(--plus)}
+
+/* ===== הפתיחה: נראית חובבנית, ואז "נערכת" מול העיניים: +צבע ← +מעקב ← +טקסט ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;padding:24px 24px 40px;background:#000}
+.bgv{position:absolute;inset:0;overflow:hidden}
+.bgv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#vb{filter:grayscale(1) contrast(.82) brightness(1.08)}
+#va{opacity:1;transition:opacity .35s,transform 1.8s cubic-bezier(.2,.6,.2,1)}
+.bgv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,20,39,.55) 0%,rgba(19,20,39,0) 22%,rgba(19,20,39,0) 40%,rgba(19,20,39,.9) 66%,var(--bg) 100%);transition:opacity .4s}
+.hero>*:not(.bgv){position:relative}
+.brand{display:flex;align-items:center;gap:8px;font:800 24px/1 NSH,sans-serif;font-stretch:75%;letter-spacing:.02em;color:#fff}
+.brand img{width:30px;height:34px;object-fit:contain}
+h1{font-family:NSH,sans-serif;font-weight:900;font-stretch:72%;font-size:var(--h1);line-height:1.02;letter-spacing:-.015em;margin-top:auto}
+h1 .m{color:var(--plus)}
+h1 small{display:block;font-size:.5em;line-height:1.1;font-weight:700;font-stretch:80%;color:var(--mute);margin-top:var(--s1);letter-spacing:0}
+.hero .btn{margin-top:var(--s4)}
+/* המצב החובבני (רק עם JS, עד שהעריכה מגיעה אליו) */
+.raw{display:none}
+.lbl{display:none}
+html.js .hero.r0 #va{opacity:0}
+html.js .hero.r0 .bgv:after,html.js .hero.r1 .bgv:after,html.js .hero.r2 .bgv:after{opacity:0}
+html.js .hero.r2 #va{transform:scale(1.12)}
+html.js .hero.r3 #va,html.js .hero.done #va{transform:scale(1.12);transition:transform 0s}
+html.js .hero:is(.r0,.r1,.r2) :is(.brand,h1,.btn){opacity:0}
+html.js .hero.r3 .brand{opacity:1;transition:opacity .3s}
+html.js .hero.r3 h1{animation:slam .5s cubic-bezier(.2,.9,.2,1) both}
+html.js .hero.r3 .btn{opacity:0}
+html.js .hero.r4 .btn{animation:up .4s ease-out both}
+html.js .hero:is(.r0,.r1,.r2) .raw{display:block;position:absolute;top:28px;right:16px;left:16px;font:18px/1.4 "Times New Roman",serif;color:#000;background:#fff;padding:2px 6px;transform:rotate(-1.2deg)}
+html.js .hero:is(.r0,.r1,.r2) .raw a{color:#00e;text-decoration:underline}
+html.js .hero:is(.r1,.r2,.r3) .lbl{display:block;position:absolute;left:0;right:0;top:46%;width:max-content;margin:0 auto;padding:8px 20px 12px;border-radius:12px;background:rgba(19,20,39,.8);text-align:center;font:900 56px/1 NSH,sans-serif;font-stretch:75%;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7);animation:flash .68s ease-out both}
+html.js .hero.r3 .lbl{top:16%}
+@keyframes slam{0%{opacity:0;transform:scale(1.35)}100%{opacity:1;transform:none}}
+@keyframes up{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes flash{0%{opacity:0;transform:scale(.85)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+
+/* ===== עבודות לעסקים: אחת באמצע, מתחלפת כל 5 שניות. נגיעה פותחת מסך מלא עם קול ===== */
+.lib{background:var(--bg2);padding:var(--s6) 0;overflow:hidden}
+.lib .in{max-width:1120px;margin:0 auto;padding:0 24px}
+.lib .tx{max-width:520px;margin:0 auto;text-align:center}
+h2{font-family:NSH,sans-serif;font-weight:900;font-stretch:72%;font-size:var(--h2);line-height:1.06;letter-spacing:-.01em}
+.lib .tx p{color:var(--mute);margin-top:var(--s2)}
+.car{position:relative;width:100%;max-width:520px;height:420px;margin:var(--s5) auto 0;touch-action:pan-y}
+.w{position:absolute;left:50%;top:0;width:206px;height:366px;margin-left:-103px;padding:0;border:2px solid #3a3c5c;border-radius:14px;overflow:hidden;background:#000 center/cover;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,border-color .6s;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.w video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.w[data-p="0"]{transform:none;z-index:3;border-color:var(--plus)}
+.w[data-p="1"]{transform:translate(-128px,40px) rotate(-8deg) scale(.72);z-index:2}
+.w[data-p="-1"]{transform:translate(128px,40px) rotate(8deg) scale(.72);z-index:2}
+.w:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.who{text-align:center;font:900 30px/1 NSH,sans-serif;font-stretch:75%;color:#fff;min-height:30px}
+.who small{display:block;font:400 16px/1.6 Heebo,sans-serif;color:var(--mute);margin-top:var(--s1)}
+.lib .cta{max-width:420px;margin:var(--s4) auto 0}
+.ov{position:fixed;inset:0;z-index:20;background:#090a15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s2)}
+.ov[hidden]{display:none}
+.ovh{width:min(100%,420px);display:flex;align-items:center;justify-content:space-between}
+.ovh p{font:900 28px/1 NSH,sans-serif;font-stretch:75%;color:#fff}
+.x{background:none;border:1px solid #4a4c6c;color:#fff;font:700 16px/1 Heebo,sans-serif;padding:12px 18px;border-radius:10px;cursor:pointer}
+.ovv{width:min(100%,calc((100vh - 200px)*9/16));width:min(100%,calc((100svh - 200px)*9/16));aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden}
+.ovv video{width:100%;height:100%;object-fit:contain;display:block}
+.ov .btn{width:min(100%,420px)}
+.toast{position:fixed;left:50%;bottom:110px;z-index:30;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#fff;color:var(--bg);padding:10px 16px;border-radius:8px;font:700 15px Heebo,sans-serif;white-space:nowrap;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{background:var(--bg2);color:var(--mute);font-size:14px;text-align:center;padding:0 24px var(--s5)}
+footer a{color:inherit}
+
+@media(min-width:900px){
+ .hero{padding:40px max(64px,calc((100vw - 1120px)/2))}
+ .bgv video{object-fit:contain;object-position:20% 50%}
+ .hero>*:not(.bgv){max-width:560px;margin-right:0}
+ .car{height:460px;max-width:760px}
+ .w[data-p="1"]{transform:translate(-200px,40px) rotate(-8deg) scale(.8)}
+ .w[data-p="-1"]{transform:translate(200px,40px) rotate(8deg) scale(.8)}
+}
+@media(prefers-reduced-motion:reduce){.btn,.w,#va{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero r0" id="hero" aria-labelledby="t">
+ <div class="bgv" aria-hidden="true">
+  <video id="vb" muted loop playsinline autoplay preload="auto" poster="img/before.webp" src="v/before.mp4"></video>
+  <video id="va" muted loop playsinline autoplay preload="auto" poster="img/after.webp" src="v/after.mp4"></video>
+ </div>
+ <p class="raw" aria-hidden="true">antmotion - עריכה וצילום לעסקים. <a>לחצו כאן לפרטים</a></p>
+ <p class="lbl" id="lbl" aria-hidden="true"></p>
+ <div class="brand"><img src="img/ant.png" alt="">antmotion</div>
+ <h1 id="t">מחובבני <span class="m">למקצועי</span><small>עריכה וצילום לעסקים</small></h1>
+ <a class="btn ig" href="https://ig.me/m/antmotion.il" data-msg="היי אסף, הגעתי מהאתר ואשמח לשמוע על עריכה לעסק שלי">לשלוח הודעה באינסטגרם</a>
+</section>
+
+<section class="lib" aria-labelledby="t2">
+ <div class="in">
+  <div class="tx">
+   <h2 id="t2">עבודות לעסקים</h2>
+   <p>נגיעה בסרטון פותחת אותו מההתחלה, עם קול.</p>
+  </div>
+  <div class="car" id="car">
+   <button class="w" type="button" data-full="v/full-car.mp4" data-name="שטיפת רכב" data-sub="לפני ואחרי" aria-label="לפתוח את העבודה לשטיפת רכב עם קול" style="background-image:url(img/car.webp)"><video muted loop playsinline preload="auto" poster="img/car.webp" src="v/car.mp4" aria-hidden="true" tabindex="-1"></video></button>
+   <button class="w" type="button" data-full="v/full-shop.mp4" data-name="חנות" data-sub="סרטון לחנות, עם הטיימליין של העריכה" aria-label="לפתוח את העבודה לחנות עם קול" style="background-image:url(img/shop.webp)"><video muted loop playsinline preload="auto" poster="img/shop.webp" src="v/shop.mp4" aria-hidden="true" tabindex="-1"></video></button>
+   <button class="w" type="button" data-full="v/full-barber.mp4" data-name="מספרה" data-sub="שכבה אחרי שכבה, מבלי תוספות עד מוזיקה" aria-label="לפתוח את העבודה למספרה עם קול" style="background-image:url(img/barber.webp)"><video muted loop playsinline preload="auto" poster="img/barber.webp" src="v/barber.mp4" aria-hidden="true" tabindex="-1"></video></button>
+  </div>
+  <p class="who" id="who" aria-live="polite"></p>
+  <div class="cta"><a class="btn ig" id="libcta" href="https://ig.me/m/antmotion.il">רוצה סרטון כזה לעסק</a></div>
+ </div>
+</section>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" hidden>
+ <div class="ovh"><p id="ovt"></p><button type="button" class="x" id="ovx">סגירה</button></div>
+ <div class="ovv"><video id="ovv" controls playsinline preload="none"></video></div>
+ <a class="btn ig" id="ovcta" href="https://ig.me/m/antmotion.il">רוצה סרטון כזה לעסק</a>
+</div>
+<footer>נבנה על ידי <a href="https://wa.me/972549804054">Next Point</a></footer>
+<div class="toast" id="toast" role="status">ההודעה הועתקה. רק להדביק ולשלוח</div>
+
+<script>
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ /* ===== הפתיחה נערכת: r0 חובבני ← r1 +צבע ← r2 +מעקב ← r3 +טקסט ← r4 הכפתור. פעם אחת בביקור, נגיעה מדלגת ===== */
+ var hero=document.getElementById('hero'),lbl=document.getElementById('lbl'),ts=[],seen=false;
+ try{seen=sessionStorage.getItem('am_edit')==='1'}catch(e){}
+ function st(c,t){hero.classList.remove('r0','r1','r2','r3');if(c)hero.classList.add(c);if(t!==undefined){lbl.innerHTML=t?'<span class="pl">+</span>'+t:'';lbl.style.animation='none';void lbl.offsetWidth;lbl.style.animation=''}}
+ function end(){ts.forEach(clearTimeout);ts=[];st('');hero.classList.add('r4','done');try{sessionStorage.setItem('am_edit','1')}catch(e){}}
+ if(seen||RM){hero.classList.remove('r0');hero.classList.add('done')}
+ else{
+  ts.push(setTimeout(function(){st('r1','צבע')},900));
+  ts.push(setTimeout(function(){st('r2','מעקב')},1600));
+  ts.push(setTimeout(function(){st('r3','טקסט')},2300));
+  ts.push(setTimeout(function(){hero.classList.add('r4')},2800));
+  ts.push(setTimeout(end,3300));
+  ['pointerdown','wheel','keydown','touchstart'].forEach(function(e){addEventListener(e,function(){if(ts.length)end()},{once:true,passive:true})});
+ }
+ document.querySelectorAll('.bgv video').forEach(function(v){if(RM){v.pause()}else v.play().catch(function(){})});
+
+ /* ===== כל כפתור: מעתיק הודעה עם "הגעתי מהאתר" ופותח הודעה ל-antmotion.il באינסטגרם ===== */
+ var toast=document.getElementById('toast');
+ document.querySelectorAll('a.ig').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();var m=a.dataset.msg;
+  function go(){toast.classList.add('on');setTimeout(function(){toast.classList.remove('on');location.href=a.href},900)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m).then(go,go);else go();
+ })});
+
+ /* ===== הקרוסלה (המנגנון מהאתר של אנטון) ===== */
+ var ws=[].slice.call(document.querySelectorAll('.w')),n=ws.length,cur=0,timer=null,who=document.getElementById('who'),lc=document.getElementById('libcta'),oc=document.getElementById('ovcta');
+ function msg(w){return 'היי אסף, הגעתי מהאתר וראיתי את העבודה ל'+w.dataset.name+'. אשמח לסרטון כזה לעסק שלי'}
+ function place(){ws.forEach(function(w,i){var d=(i-cur+n)%n;w.dataset.p=d===n-1?-1:d;w.tabIndex=d===0?0:-1});
+  var c=ws[cur];who.innerHTML=c.dataset.name+(c.dataset.sub?'<small>'+c.dataset.sub+'</small>':'');lc.dataset.msg=msg(c)}
+ function go(k){cur=(cur+k+n)%n;place()}
+ function start(){stop();if(!RM)timer=setInterval(function(){go(1)},5000)}
+ function stop(){clearInterval(timer);timer=null}
+ place();
+ ws.forEach(function(w){var x=w.querySelector('video');if(!RM)x.play().catch(function(){})});
+ var car=document.getElementById('car'),sx=null,moved=false;
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()},{threshold:.3}).observe(car);
+ car.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;moved=false},{passive:true});
+ car.addEventListener('touchmove',function(e){if(sx!==null&&Math.abs(e.touches[0].clientX-sx)>40)moved=true},{passive:true});
+ car.addEventListener('touchend',function(e){if(moved){go(e.changedTouches[0].clientX<sx?1:-1);start()}sx=null});
+ var ov=document.getElementById('ov'),ovv=document.getElementById('ovv'),ovt=document.getElementById('ovt'),last=null;
+ function open(w){last=w;stop();ovt.textContent=w.dataset.name;oc.dataset.msg=msg(w);ovv.src=w.dataset.full;ovv.muted=false;ov.hidden=false;document.body.style.overflow='hidden';
+  history.pushState({ov:1},'');ovv.play().catch(function(){});document.getElementById('ovx').focus()}
+ function close(){if(ov.hidden)return;ovv.pause();ovv.removeAttribute('src');ovv.load();ov.hidden=true;document.body.style.overflow='';if(last)last.focus();start()}
+ ws.forEach(function(w){w.addEventListener('click',function(){if(moved)return;open(w)})});
+ document.getElementById('ovx').addEventListener('click',function(){history.state&&history.state.ov?history.back():close()});
+ addEventListener('popstate',close);
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)history.state&&history.state.ov?history.back():close()});
+})();
+</script>
+</body>
+</html>
